@@ -20,6 +20,14 @@ _Avoid_: Web client
 A Direct Connect server that users join to chat and to find peers to exchange files with.
 _Avoid_: Server, DC server
 
+**User**:
+Someone on the Direct Connect network; the same User whichever Hubs they are in.
+_Avoid_: Nick, peer
+
+**Hub user**:
+A User as they appear in one Hub, under that Hub's nick and share.
+_Avoid_: Online user, user (when meaning one Hub's view of them)
+
 **Daemon address**:
 The base URL the Daemon serves its Web UI on (e.g. `https://nas:5601`); the App reaches the Daemon's API from it. May be plain `http` — the Daemon can be local.
 _Avoid_: Host, endpoint, server URL
@@ -33,11 +41,15 @@ An authenticated link between the App and its Daemon. Not a Daemon's link to a H
 _Avoid_: Client, socket, session, hub connection
 
 **Session**:
-Something the Daemon holds open for the user and the App lets them switch between: a connected Hub, a private conversation with one user, a browsed file list, or a search.
+Something the Daemon holds open for the user and the App lets them switch between: a connected Hub, the private messages with one User, a browsed file list, or a search.
 _Avoid_: Tab, instance, conversation, window
 
+**Private message**:
+A message sent directly to one User rather than to a Hub's chat.
+_Avoid_: PM, private chat, conversation
+
 **Event**:
-An information, warning or error message the Daemon reports about itself, such as a Hub disconnecting or a disk filling up.
+An information, warning or error message the Daemon reports about itself, such as a Hub disconnecting or a disk filling up. Not a message the Daemon pushes to its listeners.
 _Avoid_: Log message, system log, notification
 
 **Queue**:
@@ -49,5 +61,5 @@ A file or directory the user queued, tracked as one item however many files it h
 _Avoid_: Download, queue item, job
 
 **Source**:
-A user the Daemon can download a Bundle's files from.
+A User the Daemon can download a Bundle's files from.
 _Avoid_: Peer (when meaning one Bundle's sources), uploader
